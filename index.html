@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      display: flex;
+      background: #f4f6f9;
+      color: #333;
+      transition: 0.3s;
+    }
+    body.dark {
+      background: #1e1e2f;
+      color: #eee;
+    }
+    /* Sidebar */
+    .sidebar {
+      width: 220px;
+      height: 100vh;
+      background: #2f3542;
+      color: #fff;
+      padding: 20px;
+    }
+    .sidebar h2 {
+      margin-bottom: 20px;
+    }
+    .sidebar ul {
+      list-style: none;
+    }
+    .sidebar ul li {
+      margin: 15px 0;
+    }
+    .sidebar ul li a {
+      color: #fff;
+      text-decoration: none;
+    }
+    /* Main content */
+    .main {
+      flex: 1;
+      padding: 20px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .search input {
+      padding: 6px 10px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    .toggle {
+      cursor: pointer;
+      padding: 8px 12px;
+      border-radius: 5px;
+      background: #2f3542;
+      color: #fff;
+    }
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    body.dark .card {
+      background: #2a2a3d;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+    }
+    /* Chart */
+    .chart {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    body.dark .chart {
+      background: #2a2a3d;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>My Dashboard</h2>
+    <ul>
+      <li><a href="#">Overview</a></li>
+      <li><a href="#">Analytics</a></li>
+      <li><a href="#">Reports</a></li>
+      <li><a href="#">Settings</a></li>
+    </ul>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <div class="search">
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="toggle" id="toggleDark">🌙 Dark Mode</div>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Users</h3>
+        <p>1,245</p>
+      </div>
+      <div class="card">
+        <h3>Revenue</h3>
+        <p>$23,450</p>
+      </div>
+      <div class="card">
+        <h3>Orders</h3>
+        <p>320</p>
+      </div>
+    </div>
+
+    <div class="chart">
+      <h3>Sales Chart</h3>
+      <canvas id="salesChart" width="400" height="150"></canvas>
+    </div>
+  </div>
+
+  <script>
+    // Dark mode toggle
+    const toggleDark = document.getElementById("toggleDark");
+    toggleDark.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+    });
+
+    // Simple Chart
+    const canvas = document.getElementById("salesChart");
+    const ctx = canvas.getContext("2d");
+
+    const salesData = [10, 20, 15, 30, 25, 40, 35];
+    const labels = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+
+    function drawChart() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      ctx.beginPath();
+      ctx.moveTo(40, 150 - salesData[0]);
+      for (let i = 1; i < salesData.length; i++) {
+        ctx.lineTo(40 + i * 50, 150 - salesData[i]);
+      }
+      ctx.strokeStyle = "#3498db";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Draw points
+      ctx.fillStyle = "#3498db";
+      for (let i = 0; i < salesData.length; i++) {
+        ctx.beginPath();
+        ctx.arc(40 + i * 50, 150 - salesData[i], 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+    drawChart();
+  </script>
+</body>
+</html>
